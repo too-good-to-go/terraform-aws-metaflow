@@ -87,7 +87,7 @@ variable "launch_template_http_endpoint" {
 variable "launch_template_http_tokens" {
   type        = string
   description = "Whether or not the metadata service requires session tokens, also referred to as Instance Metadata Service Version 2 (IMDSv2). Can be 'optional' or 'required'"
-  default     = "optional"
+  default     = "required"
 }
 
 variable "launch_template_http_put_response_hop_limit" {
