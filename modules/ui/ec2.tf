@@ -40,12 +40,17 @@ resource "aws_security_group" "ui_lb_security_group" {
   description = "Security Group for ALB"
   vpc_id      = var.metaflow_vpc_id
 
-  ingress {
-    from_port   = 443
-    to_port     = 443
-    protocol    = "tcp"
-    cidr_blocks = var.ui_allow_list
-    description = "Allow public HTTPS"
+  # An empty ui_allow_list would emit a rule with no source, which AWS never
+  # creates, so refresh never finds it and the plan proposes it forever.
+  dynamic "ingress" {
+    for_each = length(var.ui_allow_list) > 0 ? [1] : []
+    content {
+      from_port   = 443
+      to_port     = 443
+      protocol    = "tcp"
+      cidr_blocks = var.ui_allow_list
+      description = "Allow public HTTPS"
+    }
   }
 
   ingress {
