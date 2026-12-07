@@ -131,7 +131,7 @@ resource "local_file" "metaflow_config" {
 | <a name="input_metadata_service_enable_api_gateway"></a> [metadata\_service\_enable\_api\_gateway](#input\_metadata\_service\_enable\_api\_gateway) | Enable API Gateway for public metadata service endpoint | `bool` | `true` | no |
 | <a name="input_resource_prefix"></a> [resource\_prefix](#input\_resource\_prefix) | string prefix for all resources | `string` | `"metaflow"` | no |
 | <a name="input_resource_suffix"></a> [resource\_suffix](#input\_resource\_suffix) | string suffix for all resources | `string` | `""` | no |
-| <a name="input_step_functions_dynamodb_point_in_time_recovery_enabled"></a> [step\_functions\_dynamodb\_point\_in\_time\_recovery\_enabled](#input\_step\_functions\_dynamodb\_point\_in\_time\_recovery\_enabled) | Enable Point-in-Time Recovery for the Step Functions state DynamoDB table | `bool` | `false` | no |
+| <a name="input_step_functions_dynamodb_point_in_time_recovery_enabled"></a> [step\_functions\_dynamodb\_point\_in\_time\_recovery\_enabled](#input\_step\_functions\_dynamodb\_point\_in\_time\_recovery\_enabled) | Enable Point-in-Time Recovery for the Step Functions state DynamoDB table | `bool` | `true` | no |
 | <a name="input_subnet1_id"></a> [subnet1\_id](#input\_subnet1\_id) | First subnet used for availability zone redundancy | `string` | n/a | yes |
 | <a name="input_subnet2_id"></a> [subnet2\_id](#input\_subnet2\_id) | Second subnet used for availability zone redundancy | `string` | n/a | yes |
 | <a name="input_tags"></a> [tags](#input\_tags) | aws tags | `map(string)` | n/a | yes |

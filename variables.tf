@@ -262,7 +262,7 @@ variable "enable_deletion_protection" {
 variable "step_functions_dynamodb_point_in_time_recovery_enabled" {
   type        = bool
   description = "Enable Point-in-Time Recovery for the Step Functions state DynamoDB table"
-  default     = false
+  default     = true
 }
 
 variable "job_state_time_limit_actions" {
